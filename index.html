@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>App para EDP</title>
+<meta name="claude:search" content="App para entrenadores de porteros de fútbol: plantilla de porteros con foto, sesiones de entrenamiento con ejercicios y archivos, carga por portero (RPE por minutos) y evaluaciones por criterios. El equipo se busca entre las ligas de la federación madrileña (RFFM) y muestra su clasificación. Resultados y próximas jornadas de todas las ligas, con escudos. Diseño oscuro en capas cuya paleta cambia con los colores del equipo elegido. Cuaderno del entrenador de porteros, goalkeeper coach app, training log.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="rail">
+    <a class="brand" href="#inicio">
+      <svg viewBox="0 0 36 24" width="36" height="24" aria-hidden="true"><path d="M3 23V3h30v20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M10 5v18M18 5v18M26 5v18M5 10h26M5 17h26" stroke="currentColor" stroke-width=".8" opacity=".6"/></svg>
+      <b>App para EDP</b>
+    </a>
+    <details class="sw" id="sw" hidden></details>
+    <nav id="nav" aria-label="Secciones"></nav>
+    <div class="host"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
+  </aside>
+  <main id="main" tabindex="-1"><div id="bar"></div><div class="wrap" id="view"><p class="mute">Cargando tu cuaderno…</p></div></main>
+</div>
+<div id="tip" role="status" hidden><b></b><span></span></div>
+<div id="toast" role="status" hidden><span></span><button type="button"></button></div>
+<input type="file" id="pick" hidden>
+<script src="tema.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

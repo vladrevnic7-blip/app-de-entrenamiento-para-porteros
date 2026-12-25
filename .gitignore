@@ -1,0 +1,11 @@
+# Se descargan o se generan solos
+modelos/
+escudos_src/
+__pycache__/
+*.pyc
+node_modules/
+pruebas/capturas/
+
+# Nunca subir claves
+.env
+.env.*

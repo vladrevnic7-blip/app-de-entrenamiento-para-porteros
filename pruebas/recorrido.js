@@ -1,0 +1,31 @@
+const {srv,mock,S,chromium}=require('./base.js');
+(async()=>{const b=await chromium.launch(),errs=[];
+ for(const [n,vp] of [process.env.MOVIL?['m',{width:390,height:844}]:['d',{width:1280,height:900}]]){
+ const c=await b.newContext({viewport:vp});await c.addInitScript(mock);const p=await c.newPage();p.on('pageerror',e=>errs.push(n+e.stack));p.on('console',m=>m.type()==='error'&&!/_blob/.test(m.text()+m.location().url)&&errs.push(n+m.text()));
+ const shot=async f=>{const h=await p.evaluate(()=>document.getElementById('main').scrollHeight);await p.setViewportSize({width:vp.width,height:Math.min(2500,h+120)});await p.waitForTimeout(150);const o=await p.evaluate(()=>{const m=document.getElementById('main');return m.scrollWidth-m.clientWidth});if(o>0)errs.push(n+' '+f+' overflow '+o);await p.screenshot({path:S+n+'-'+f+'.png'});await p.setViewportSize(vp)};
+ await p.goto('http://localhost:'+(process.env.PORT||8123)+'/');await p.waitForTimeout(600);
+ await p.click('.go [data-a=new-team]');await p.click('[data-a=fcat][data-v=Cadete]');await p.click('#o-comp button:has-text("Preferente Cadete")');await p.click('#o-group button:has-text("Grupo 5")');console.log(n,'equipos grupo',await p.locator('#f-rffm option').count());await shot('e-team');
+ await p.fill('#cq','rozas cadete');await p.waitForTimeout(80);console.log(n,'busca:',await p.locator('.hits h3').innerText(),'|',(await p.locator('.hits button').first().innerText()).replace(/\n/g,' '),'| foco',await p.evaluate(()=>document.activeElement.id));await shot('e-hits');
+ await p.click('.hits button:has-text("Preferente Cadete")');console.log(n,'elige:',await p.inputValue('#f-name'),'|',await p.inputValue('#f-club'),'|',await p.locator('#o-ch').innerText());
+ await p.click('[data-a=save]');await p.waitForTimeout(250);await shot('teams');console.log(n,(await p.locator('#view').innerText()).replace(/\n+/g,' | ').slice(0,420),await p.locator('.band a.b').getAttribute('href'));
+ await p.evaluate(()=>location.hash='#porteros');await p.waitForTimeout(100);await p.click('.add');
+ await p.fill('#f-name','Marta Lozano <i>Ruiz</i>');await p.fill('#f-num','13');await p.fill('#f-birth','2012-05-04');
+ const png=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=900;c.height=700;const g=c.getContext('2d');g.fillStyle='#88a';g.fillRect(0,0,900,700);g.fillStyle='#fc9';g.beginPath();g.arc(450,300,120,0,7);g.fill();return c.toDataURL('image/png').split(',')[1]});
+ const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('[data-a=pick-photo]')]);await fc.setFiles({name:'f.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});await p.waitForTimeout(300);
+ const bx=await p.locator('#crop').boundingBox();await p.mouse.move(bx.x+50,bx.y+50);await p.mouse.down();await p.mouse.move(bx.x+90,bx.y+60);await p.mouse.up();await shot('e-keeper');
+ await p.click('[data-a=save]');await p.waitForTimeout(250);console.log(n,await p.evaluate(()=>location.hash.slice(0,9)),await p.locator('h1').innerText(),'foto',await p.locator('.hero img').count());
+ await p.evaluate(()=>location.hash='#sesiones');await p.waitForTimeout(100);await p.click('.head [data-a=new-session]');await p.click('[data-a=tpl][data-i="1"]');
+ await p.locator('select[data-f$=".rpe"]').selectOption('7');console.log(n,'UA',await p.locator('.ua b').innerText(),'|',await p.locator('#o-plan').innerText(),'|',await p.locator('#o-min').innerText());
+ await p.locator('#view details summary').first().click();await p.locator('input[data-f$=".dive"]').fill('22');
+ const [f2]=await Promise.all([p.waitForEvent('filechooser'),p.click('[data-a=pick-file]')]);await f2.setFiles({name:'ficha.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF')});await p.waitForTimeout(200);
+ await shot('e-session');await p.click('[data-a=save]');await p.waitForTimeout(250);await shot('v-session');
+ await p.evaluate(()=>location.hash='#sesiones');await p.waitForTimeout(100);await p.click('.head [data-a=new-session]');await p.click('[data-a=stype][data-v=m]');console.log(n,'rivales',await p.locator('#rivs option').count());await p.locator('input[data-f$=".min"]').last().fill('80');await p.fill('#f-gc','1');await p.locator('#view details summary').first().click();
+ for(const z of [0,4,6])await p.click(`[data-a=shot][data-z="${z}"]`);await p.click('[data-a=shot-mode][data-v=g]');await p.click('[data-a=shot][data-z="8"]');await shot('e-match');await p.click('[data-a=save]');await p.waitForTimeout(200);
+ await p.evaluate(()=>location.hash='#evaluacion');await p.waitForTimeout(100);await p.click('.head [data-a=new-eval]');for(const [c,v] of [['blo',7],['des',5],['con',8]])await p.locator(`#s-${c}-${v}`).check({force:true});await shot('e-eval');
+ await p.evaluate(()=>location.hash='#inicio');await p.waitForTimeout(150);console.log(n,'salir:',await p.locator('#toast').innerText());await p.click('#toast button');await p.waitForTimeout(100);console.log(n,'recuperado',await p.locator('#o-def').innerText());await p.click('[data-a=save]');await p.waitForTimeout(200);
+ await p.reload();await p.waitForTimeout(600);console.log(n,'recarga',await p.locator('h1').innerText());await p.evaluate(()=>location.hash='#inicio');await p.waitForTimeout(200);await shot('real-home');
+ await p.evaluate(()=>location.hash='#cargas');await p.waitForTimeout(100);await p.click('[data-a=csv]');console.log(await p.evaluate(()=>window.saved.data));
+ await p.evaluate(()=>location.hash='#porteros');await p.waitForTimeout(100);await p.click('.gk');await p.waitForTimeout(100);await p.click('[data-a=edit-keeper]');await p.click('[data-a=delete]');await p.waitForTimeout(150);console.log(n,'borrado, quedan',await p.locator('.gk').count());await p.click('#toast button');await p.waitForTimeout(150);console.log(n,'deshecho',await p.locator('.gk').count());
+ console.log(await p.evaluate(()=>Object.entries(JSON.parse(localStorage.db)).map(([k,v])=>k.split('/').slice(3).join('/')+' '+JSON.stringify(v).length).join('\n')));
+ await c.close()}
+ console.log('ERR',errs.join('\n')||'ninguno');await b.close();srv.close()})().catch(e=>{console.error(e);process.exit(1)});

@@ -509,9 +509,9 @@
       navigator.clipboard.writeText(txt).then(() => toast('Informe copiado. Pégalo donde quieras.'), () => toast('El navegador no permite copiar aquí.'));
     },
     csv: () => { const q = v => { let s = String(v ?? '').replace('.', ','); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }, rows = [['Fecha', 'Sesión', 'Tipo', 'Equipo', 'Portero', 'Asistencia', 'RPE', 'Minutos', 'Carga UA', 'Caídas', 'Saltos', 'Golpeos']]; sessions().forEach(s => Object.entries(s.players || {}).forEach(([k, p]) => S.db.keepers[k] && rows.push([s.date, s.title, TYPES[s.type], teamName(s.teamId), S.db.keepers[k].name, STATUS[p.st], p.rpe, p.min, ua(p), p.dive, p.jump, p.kick]))); dl('cargas-porteros.csv', '\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n')); },
-    backup: () => { const t = JSON.stringify({ app: 'bajo-palos', v: 1, date: today(), db: S.db }); S.dl ? dl(`app-para-edp-${today()}.json`, t) : navigator.clipboard.writeText(t).then(() => toast('Copia en el portapapeles. Pégala en un archivo .json.'), () => toast('El navegador no permite copiar aquí.')); },
+    backup: () => { const t = JSON.stringify({ app: 'bajo-palos', v: 1, date: today(), db: S.db }); S.dl ? dl(`gk-lab-${today()}.json`, t) : navigator.clipboard.writeText(t).then(() => toast('Copia en el portapapeles. Pégala en un archivo .json.'), () => toast('El navegador no permite copiar aquí.')); },
     restore: () => pick('application/json,.json', async f => {
-      let b; try { b = JSON.parse(await f.text()); if (b.app !== 'bajo-palos') throw 0; } catch { return toast('Este archivo no es una copia de App para EDP.'); }
+      let b; try { b = JSON.parse(await f.text()); if (b.app !== 'bajo-palos') throw 0; } catch { return toast('Este archivo no es una copia de GK LAB.'); }
       let n = 0; for (const l of LISTS.slice(0, 5)) for (const [id, d] of Object.entries(b.db?.[l] || {})) if (/^[\w-]{1,60}$/.test(id) && !S.db[l][id] && d && typeof d === 'object' && (!['sessions', 'evals'].includes(l) || /^\d{4}-\d\d-\d\d$/.test(d.date))) { if (!await save(l, id, d)) return render(); n++; }
       render(); toast(n ? `${n} registros restaurados.` : 'No había nada nuevo que restaurar.');
     })

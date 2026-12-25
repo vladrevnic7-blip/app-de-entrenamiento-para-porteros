@@ -6,6 +6,7 @@
   const fail = e => Object.assign(new Error(e?.message || 'local'), { code: e?.name === 'QuotaExceededError' ? 'quota_exceeded' : 'local' });
   const files = new Map(), urls = new Map(), subs = new Map(), id = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
   const chan = 'BroadcastChannel' in window ? new BroadcastChannel('app-para-edp') : null;
+  // El nombre interno «app-para-edp» no se cambia: es donde los entrenadores ya tienen guardado su cuaderno
   let idb, asked;
   const read = store => idb.transaction(store).objectStore(store);
   const write = (store, fn, tell) => new Promise((ok, no) => {

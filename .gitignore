@@ -9,3 +9,8 @@ pruebas/capturas/
 # Nunca subir claves
 .env
 .env.*
+
+video/a/
+video/fr/
+video/*.wav
+video/*.mp4

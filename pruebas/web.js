@@ -1,0 +1,36 @@
+// Versión web: sin simular el almacén, con IndexedDB real y servida bajo una subruta como en GitHub Pages
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.join(__dirname,'..'),S=path.join(__dirname,'capturas')+path.sep,PORT=+process.env.PORT||8123,SUB='/app-de-entrenamiento-para-porteros/',URL_='http://localhost:'+PORT+SUB;
+const T={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
+const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(!u.startsWith(SUB)){r.writeHead(404);return r.end()}u=u.slice(SUB.length)||'index.html';fs.readFile(path.join(root,u),(e,b)=>{r.writeHead(e?404:200,{'content-type':T[path.extname(u)]||'application/octet-stream'});r.end(b)})}).listen(PORT);
+(async()=>{const b=await chromium.launch(),errs=[],out=new Set();
+ const page=async(c)=>{const p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>errs.push(e.stack));p.on('console',m=>m.type()==='error'&&!/fonts\./.test(m.text()+m.location().url)&&errs.push(m.text()+m.location().url));p.on('response',r=>r.status()>=400&&errs.push(r.status()+' '+r.url()));p.on('request',r=>{const h=new URL(r.url()).host;if(/^http/.test(r.url())&&h!=='localhost:'+PORT)out.add(r.method()+' '+h)});await p.goto(URL_);await p.waitForSelector('#view h1');return p};
+ const go=async(p,h)=>{await p.evaluate(h=>location.hash=h,h);await p.waitForTimeout(150)},pickf=async(p,sel,f)=>{const [x]=await Promise.all([p.waitForEvent('filechooser'),p.click(sel)]);await x.setFiles(f)};
+ const count=p=>p.evaluate(()=>new Promise(ok=>{const r=indexedDB.open('app-para-edp');r.onsuccess=()=>{const t=r.result.transaction(['docs','files']),a=t.objectStore('docs').getAllKeys(),f=t.objectStore('files').count();t.oncomplete=()=>{r.result.close();ok([a.result.map(k=>k.split('/').slice(3).join('/').replace(/\/.*/,'')).sort().join(','),f.result])}}}));
+ for(const [n,vp] of [['w',{width:1280,height:900}],['wm',{width:390,height:844}]]){
+  const c=await b.newContext({viewport:vp,locale:'es-ES',acceptDownloads:true}),p=await page(c);
+  assert(!await p.locator('.demo').count(),'no debe decir que no puede guardar');assert.match(await p.locator('#view').innerText(),/se queda en este navegador/);await p.screenshot({path:S+n+'-inicio.png'});
+  await p.click('.go [data-a=new-team]');await p.waitForTimeout(500);await p.fill('#cq','moratalaz infantil');await p.waitForTimeout(150);await p.locator('.hits button').first().click();await p.click('[data-a=save]');await p.waitForTimeout(250);
+  await go(p,'#porteros');await p.click('.add');await p.fill('#f-name','Portero de Prueba');
+  const png=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=600;const g=c.getContext('2d');g.fillStyle='#fc9';g.fillRect(0,0,600,600);return c.toDataURL('image/png').split(',')[1]}),img={name:'pizarra.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')};
+  await pickf(p,'[data-a=pick-photo]',img);await p.waitForTimeout(300);await p.click('[data-a=save]');await p.waitForTimeout(250);
+  await go(p,'#sesiones');await p.click('.head [data-a=new-session]');await p.click('[data-a=tpl][data-i="1"]');await p.locator('select[data-f$=".rpe"]').selectOption('7');assert.match(await p.locator('#view').innerText(),/Se quedan en este dispositivo/);
+  await pickf(p,'[data-a=pick-file]',img);await p.waitForTimeout(250);await pickf(p,'[data-a=pick-file]',{name:'ficha.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4')});await p.waitForTimeout(250);await p.click('[data-a=save]');await p.waitForTimeout(300);
+  const ses=await p.evaluate(()=>location.hash),w=()=>p.evaluate(()=>{const i=document.querySelector('.file img');return i?.naturalWidth||0});
+  await p.close();const q=await page(c);console.log(n,'guardado:',...await count(q));                              // cerrar y volver a abrir
+  await go(q,'#porteros');assert.equal(await q.locator('.gk').count(),1);assert.equal(await q.locator('.gk img').count(),1,'foto');
+  await go(q,ses);await q.waitForTimeout(300);assert.equal(await q.evaluate(()=>document.querySelector('.file img').naturalWidth),600,'imagen adjunta');assert.equal(await q.locator('.file a[href^="blob:"]').count()>=2,true);await q.screenshot({path:S+n+'-sesion.png'});
+  const z=await page(c);await go(z,'#porteros');await go(q,'#porteros');await q.click('.gk');await q.click('[data-a=edit-keeper]');await q.fill('#f-name','Nombre Cambiado');await q.click('[data-a=save]');await z.waitForTimeout(400);assert.match(await z.locator('.gk').innerText(),/Nombre Cambiado/,'dos pestañas');await z.close();
+  await go(q,'#equipos');assert.match(await q.locator('#view').innerText(),/Tu cuaderno se guarda solo en este navegador/);const [d]=await Promise.all([q.waitForEvent('download'),q.click('[data-a=backup]')]),f=path.join(S,n+'-copia.json');await d.saveAs(f);console.log(n,'copia:',d.suggestedFilename(),fs.statSync(f).size>500);
+  const h=await q.evaluate(()=>document.getElementById('main').scrollHeight);await q.setViewportSize({width:vp.width,height:Math.min(3200,h+120)});await q.waitForTimeout(300);const o=await q.evaluate(()=>{const m=document.getElementById('main');return m.scrollWidth-m.clientWidth});assert(o<=0,'desborda');await q.screenshot({path:S+n+'-equipos.png'});
+  // otro dispositivo: restaurar la copia. Los adjuntos no viajan y se avisa
+  const c2=await b.newContext({viewport:vp,locale:'es-ES'}),r=await page(c2);await pickf(r,'.note [data-a=restore]',f);await r.waitForTimeout(500);console.log(n,'restaurar:',await r.locator('#toast').innerText());await r.reload();await r.waitForSelector('#view h1');await go(r,'#porteros');assert.equal(await r.locator('.gk img').count(),1);await go(r,ses);assert.match(await r.locator('#view').innerText(),/se quedó en otro dispositivo/);await c2.close();
+  await go(q,'#porteros');await q.click('.gk');await q.click('[data-a=edit-keeper]');await q.click('[data-a=delete]');await q.waitForTimeout(300);await q.reload();await q.waitForSelector('#view h1');await go(q,'#porteros');assert.equal(await q.locator('.gk').count(),0,'borrar');await c.close();
+ }
+ // sin almacén disponible, y aviso en iPhone
+ const c3=await b.newContext();await c3.addInitScript(()=>{IDBFactory.prototype.open=()=>{throw new DOMException('no','SecurityError')}});const s=await page(c3);await s.waitForTimeout(300);assert.match(await s.locator('.demo').innerText(),/no deja guardar/);
+ const c4=await b.newContext({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',viewport:{width:390,height:844}}),i=await page(c4);assert.match(await i.locator('#view').innerText(),/pantalla de inicio/);
+ // dentro de claude.ai no debe intervenir
+ const c5=await b.newContext();await c5.addInitScript(()=>{window.claude={use:async()=>null}});const k=await page(c5);assert.equal(await k.evaluate(()=>!!window.EDP_WEB),false);
+ console.log('peticiones fuera:',[...out].join(', ')||'ninguna');assert([...out].every(x=>/^GET fonts\./.test(x)));
+ console.log('ERR',errs.join('\n')||'ninguno');await b.close();srv.close()})().catch(e=>{console.error(e);process.exit(1)});

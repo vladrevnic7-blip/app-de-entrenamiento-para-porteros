@@ -18,15 +18,17 @@ const Tema = (() => {
   function build(colors) {
     const c1 = lch(valid(colors?.[0]) ? colors[0] : DEF[0]), c2 = lch(valid(colors?.[1]) ? colors[1] : valid(colors?.[0]) ? '#ffffff' : DEF[1]);
     const grey1 = c1.C < .045, grey2 = c2.C < .045, main = grey1 && !grey2 ? c2 : c1, grey = grey1 && grey2, h = grey ? 255 : main.h, warm = h > 55 && h < 125;
-    const tint = grey ? .008 : warm ? .014 : Math.min(.03, main.C * .22), t = {};
-    t.bg = ok(.165, tint, h); t.s1 = ok(.212, tint * 1.05, h); t.s2 = ok(.262, tint * 1.1, h); t.line = ok(.335, tint * 1.1, h);
+    // Superficies casi neutras, con un matiz mínimo del club: el color se reserva para lo que importa
+    const tint = grey ? .003 : warm || gap(h, 28) < 44 ? .006 : Math.min(.012, main.C * .08), t = {};
+    t.bg = ok(.158, tint, h); t.s1 = ok(.203, tint, h); t.s2 = ok(.25, tint * 1.1, h); t.line = ok(.325, tint * 1.2, h);
     t.ink = ok(.965, Math.min(.012, tint), h); t.mute = until(.74, .01, Math.min(.03, tint), h, v => contrast(v, t.s2) >= 4.6);
     // Campo: el color del club en profundo. Un amarillo no se oscurece bien: manda el segundo color o el grafito
     const f = grey1 || (warm && !grey2 && !(c2.h > 55 && c2.h < 125)) ? (grey1 ? null : c2) : warm ? null : c1;
-    t.field = f ? until(Math.min(.43, Math.max(.33, f.L)), -.01, Math.min(.17, f.C), f.h, v => contrast(v, '#ffffff') >= 7) : ok(.3, tint * 1.2, h);
+    t.field = f ? until(Math.min(.43, Math.max(.33, f.L)), -.01, Math.min(.145, f.C), f.h, v => contrast(v, '#ffffff') >= 7.4) : ok(.3, tint * 1.2, h);
     const fl = lch(t.field); t.field2 = ok(Math.max(.2, fl.L - .11), fl.C * .8, fl.h); t.rail = ok(Math.max(.17, fl.L - .17), fl.C * .62, fl.h);
     // Acento: el color más vivo del club, aclarado solo lo necesario para verse sobre los paneles
     t.act = grey ? ok(.93, .004, h) : until(Math.max(.56, main.L), .01, main.C, h, v => contrast(v, t.s2) >= 3.1);
+    if (!grey && main.L < .64) { const d = until(lch(t.act).L, -.005, main.C, h, v => contrast(v, '#ffffff') >= 4.55); if (contrast(d, t.s2) >= 3.05) t.act = d; }   // en tonos medios, texto blanco
     t.onact = contrast(t.act, '#ffffff') >= 4.5 ? '#ffffff' : '#0a0b0d'; if (contrast(t.act, t.onact) < 4.5) t.act = until(lch(t.act).L, .01, main.C, h, v => contrast(v, '#0a0b0d') >= 4.5);
     t.lnk = grey ? ok(.93, .004, h) : until(Math.max(.74, main.L), .01, Math.min(.15, main.C), h, v => contrast(v, t.s2) >= 4.6);
     t.pale = ok(.45, grey ? .006 : Math.min(.07, main.C * .42), h); t.ramp = grey ? ok(.47, .006, h) : until(.54, -.01, Math.min(.15, main.C), h, v => contrast(v, '#ffffff') >= 5);

@@ -1,0 +1,41 @@
+{"logo":"img/club.webp",
+"leagues":[
+{"id":"l1","name":"PRIMERA INFANTIL","logo":"img/liga-primera-infantil.webp","photo":"","rffm":1},
+{"id":"vf29loz","name":"TORNEO CONMEBOL","logo":"img/liga-torneo-conmebol.webp","photo":""}
+],
+"teams":[
+{"id":"99lmmie","lg":"vf29loz","name":"INFANTIL 'A'","logo":"img/infantil-a.webp","kit":"img/infantil-a-1.webp","kitc":[244,246,248],"kit2":"img/infantil-a-2.webp","kit2c":[21,21,21],"mine":1},
+{"id":"ebs4sdg","lg":"vf29loz","name":"CLUB OLIMPIA","logo":"img/club-olimpia.webp","kit":"img/club-olimpia-1.webp","kitc":[244,246,250],"kit2":"img/club-olimpia-2.webp","kit2c":[41,40,42]},
+{"id":"ckiu6c3","lg":"vf29loz","name":"SELECCIÓN ANTIOQUEÑA","logo":"img/seleccion-antioquena.webp","kit":"img/seleccion-antioquena-1.webp","kitc":[104,173,98],"kit2":"img/seleccion-antioquena-2.webp","kit2c":[2,97,40]},
+{"id":"orb56ja","lg":"l1","name":"INFANTIL 'A'","logo":"img/infantil-a.webp","kit":"img/infantil-a-1.webp","kitc":[244,246,248],"kit2":"img/infantil-a-2.webp","kit2c":[21,21,21],"rf":"7620493","mine":1},
+{"id":"sgukb6u","lg":"l1","name":"CD ASOC. RETIRO SUR","logo":"img/cd-asoc-retiro-sur.webp","kit":"img/cd-asoc-retiro-sur-1.webp","kitc":[1,46,156],"kit2":"img/cd-asoc-retiro-sur-2.webp","kit2c":[237,237,242],"rf":"21430546"},
+{"id":"g1mlw9o","lg":"l1","name":"VALLECAS CF","logo":"img/vallecas-cf.webp","kit":"img/vallecas-cf-1.webp","kitc":[247,247,250],"kit2":"img/vallecas-cf-2.webp","kit2c":[136,3,21],"rf":"238"},
+{"id":"cjkcce2","lg":"l1","name":"INNOVA FC MORATALAZ","logo":"img/innova-fc-moratalaz.webp","kit":"img/innova-fc-moratalaz-1.webp","kitc":[245,246,249],"kit2":"img/innova-fc-moratalaz-2.webp","kit2c":[202,27,37],"rf":"17152605"},
+{"id":"c2v3wq6","lg":"l1","name":"EMF ÁGUILAS DE MORATALAZ","logo":"img/emf-aguilas-de-moratalaz.webp","kit":"img/emf-aguilas-de-moratalaz-1.webp","kitc":[40,109,58],"kit2":"img/emf-aguilas-de-moratalaz-2.webp","kit2c":[253,230,4],"rf":"528"},
+{"id":"2hus287","lg":"l1","name":"STA. Mª DEL PILAR","logo":"img/sta-ma-del-pilar.webp","kit":"img/sta-ma-del-pilar-1.webp","kitc":[247,62,3],"kit2":"","rf":"1712"},
+{"id":"c8rrx3s","lg":"l1","name":"STELLA MARIS 'B'","logo":"img/stella-maris-b.webp","kit":"img/stella-maris-b-1.webp","kitc":[137,209,247],"kit2":"img/stella-maris-b-2.webp","kit2c":[246,251,254],"rf":"24017671"},
+{"id":"d7t62h3","lg":"l1","name":"RAYO VALLECANO 'E'","logo":"img/rayo-vallecano-e.webp","kit":"img/rayo-vallecano-e-1.webp","kitc":[241,241,242],"kit2":"img/rayo-vallecano-e-2.webp","kit2c":[227,11,24],"rf":"334253"},
+{"id":"h437svo","lg":"l1","name":"CD TAJAMAR","logo":"img/cd-tajamar.webp","kit":"img/cd-tajamar-1.webp","kitc":[245,243,245],"kit2":"img/cd-tajamar-2.webp","kit2c":[214,2,9],"rf":"1557"},
+{"id":"32bmlze","lg":"l1","name":"AD ARGANDA","logo":"img/ad-arganda.webp","kit":"img/ad-arganda-1.webp","kitc":[221,3,23],"kit2":"img/ad-arganda-2.webp","kit2c":[125,202,249],"rf":"8961520"},
+{"id":"i8kgnh3","lg":"l1","name":"CHAMARTÍN VERGARA","logo":"img/chamartin-vergara.webp","kit":"img/chamartin-vergara-1.webp","kitc":[251,209,2],"kit2":"img/chamartin-vergara-2.webp","kit2c":[28,28,27],"rf":"334218"},
+{"id":"bbgrcb2","lg":"l1","name":"ED MORATALAZ","logo":"img/ed-moratalaz.webp","kit":"img/ed-moratalaz-1.webp","kitc":[21,20,19],"kit2":"img/ed-moratalaz-2.webp","kit2c":[213,239,230],"rf":"847058"},
+{"id":"k8y3vg0","lg":"l1","name":"CD STA. EUGENIA","logo":"img/cd-sta-eugenia.webp","kit":"img/cd-sta-eugenia-1.webp","kitc":[5,118,60],"kit2":"img/cd-sta-eugenia-2.webp","kit2c":[248,229,4],"rf":"744"},
+{"id":"q2kxhhs","lg":"l1","name":"ACADEMIA FÉNIX","logo":"img/academia-fenix.webp","kit":"img/academia-fenix-1.webp","kitc":[73,25,115],"kit2":"img/academia-fenix-2.webp","kit2c":[245,244,249],"rf":"21695578"},
+{"id":"wjzqjdn","lg":"l1","name":"ADC PARQUE SURESTE","logo":"img/adc-parque-sureste.webp","kit":"img/adc-parque-sureste-1.webp","kitc":[111,13,39],"kit2":"img/adc-parque-sureste-2.webp","kit2c":[247,247,247],"rf":"4923151"},
+{"id":"tpu5mb5","lg":"l1","name":"CD VALLECAS","logo":"img/cd-vallecas.webp","kit":"img/cd-vallecas-1.webp","kitc":[0,48,154],"kit2":"img/cd-vallecas-2.webp","kit2c":[241,240,244],"rf":"2059"}
+],
+"matches":[
+{"id":"r-orb56ja-cjkcce2","lg":"l1","kh":"l","ka":"v"},
+{"id":"r-sgukb6u-orb56ja","lg":"l1","kh":"l","ka":"v"},
+{"id":"r-g1mlw9o-orb56ja","lg":"l1","kh":"l","ka":"v"},
+{"id":"r-2hus287-orb56ja","lg":"l1","kh":"l","ka":"v"},
+{"id":"r-orb56ja-c8rrx3s","lg":"l1","kh":"l","ka":"l"},
+{"id":"r-d7t62h3-orb56ja","lg":"l1","kh":"l","ka":"v"},
+{"id":"r-h437svo-orb56ja","lg":"l1","kh":"l","ka":"v"},
+{"id":"r-orb56ja-32bmlze","lg":"l1","kh":"l","ka":"l"},
+{"id":"r-orb56ja-c2v3wq6","lg":"l1","kh":"l","ka":"l"},
+{"id":"qhbkrlg","lg":"vf29loz","h":"ebs4sdg","a":"99lmmie","d":"2026-12-06","t":"16:00","r":1,"pl":0,"hs":0,"as":0,"v":"c","kh":"l","ka":"v"},
+{"id":"r-orb56ja-i8kgnh3","lg":"l1","kh":"l","ka":"l"},
+{"id":"r-orb56ja-bbgrcb2","lg":"l1","kh":"l","ka":"l"},
+{"id":"kgke0uk","lg":"vf29loz","h":"ckiu6c3","a":"99lmmie","d":"2026-12-07","t":"17:15","r":2,"pl":0,"hs":0,"as":0,"v":"c","kh":"l","ka":"v"}
+]}

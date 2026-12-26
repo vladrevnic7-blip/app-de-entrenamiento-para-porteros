@@ -1,0 +1,30 @@
+name: Infantil, datos de la RFFM
+# Descarga la clasificación y los partidos del Grupo 9 y guarda el archivo solo si hay cambios.
+# Los horarios van en UTC. GitHub solo ejecuta el «schedule» desde la rama principal.
+on:
+  schedule:
+    - cron: "7,37 7-22 * * 0,6"
+    - cron: "7 8-22 * * 1-5"
+  workflow_dispatch:
+  push:
+    paths: ["infantil/sync.py", ".github/workflows/infantil-rffm.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: infantil-rffm-${{ github.ref }}
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 infantil/sync.py
+      - name: Guardar si hay cambios
+        run: |
+          git add infantil/datos
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Infantil: datos de la RFFM"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

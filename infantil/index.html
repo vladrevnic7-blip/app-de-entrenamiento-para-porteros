@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Infantil A</title>
+<meta name="claude:search" content="App de un equipo de fútbol infantil: próximo partido con escudos y equipaciones, resultados, calendario por jornadas, clasificación del Grupo 9 de Primera Infantil de la RFFM y fichas de los equipos. Permite añadir ligas, equipos y partidos propios y guardar o recuperar una copia. Diseño oscuro en negro, blanco y rosa. Parecida a una app de resultados de fútbol.">
+<meta name="description" content="Partidos, resultados y clasificación del Infantil A en Primera Infantil, Grupo 9.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f">
+<meta name="apple-mobile-web-app-title" content="Infantil A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio"><img id="club" src="img/club.webp" alt="Inicio" width="38" height="45"></a>
+  <div class="ligas" id="ligas" role="group" aria-label="Competición"></div>
+  <nav id="nav" aria-label="Secciones"></nav>
+</header>
+<main id="main" tabindex="-1"><p class="wait">Cargando partidos y clasificación…</p></main>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

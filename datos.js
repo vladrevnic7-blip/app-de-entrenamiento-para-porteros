@@ -24,6 +24,31 @@ const TEMPLATES = [
   { n: 'Activación previa al partido', type: 't', dur: 30, rpeT: 3, tags: ['Movilidad', 'Blocaje'], ex: [ex('Movilidad de cadera y hombro', 8, 1, 1, 'Baja'), ex('Blocaje frontal en serie', 10, 2, 8, 'Baja'), ex('Centros laterales', 7, 2, 4, 'Media'), ex('Golpeo largo a zona', 5, 1, 6, 'Baja')] }
 ];
 
+// Sesiones de ejemplo aportadas por un entrenador: cada tarea lleva su figura (sesiones/N-T.webp), la explicación y el material
+const task = (fig, d, mat) => ({ fig, n: 'Tarea ' + fig.slice(-1), d, mat });
+const SESSIONS = [
+  { n: 'Blocaje y reacción', dur: 40, tags: ['Blocaje', 'Caída', 'Reacción'], ex: [
+    task('1-1', 'La portera inicia con un blocaje. Tras ello, realiza dos caídas laterales seguidas. La primera en la pareja delantera de setas y la segunda en la trasera.', '6 picas, 3 vallas medianas'),
+    task('1-2', 'La portera inicia con un blocaje. Tras ello, reubica y debe reaccionar a un disparo del rebotador. Empieza con un blocaje para reubicar y recibir dos disparos rasos seguidos.', '2 picas con base'),
+    task('1-3', 'La portera inicia en el palo. A mi señal se desplaza y toca la pica para acto seguido realizar una caída explosiva a ras de suelo. Se repite esta acción 4x.', '1 pica con base, 4 balones'),
+    task('1-4', 'La portera realiza dos blocajes. Tras ello, recibirá un disparo raso y uno a media altura que tendrá que blocar.', '3 picas con base')] },
+  { n: 'Salto y segundo disparo', dur: 35, tags: ['Potencia', 'Caída', 'Juego aéreo'], ex: [
+    task('2-1', 'La portera inicia con un blocaje. Tras ello, realiza dos saltos de valla para recibir un disparo raso / media altura, alternando uno por repe.', '1 valla'),
+    task('2-2', 'La portera inicia con salto entre las vallas. Tras ello, recibirá un disparo a media altura. Se reincorpora rápidamente para un segundo disparo a media altura.', '2 vallas, 2 picas con base'),
+    task('2-3', 'La portera inicia con una caída rasa. Se reincorpora rápidamente para un segundo disparo. Finaliza la acción con un balón aéreo.', '2 setas'),
+    task('2-4', 'La portera inicia con salto entre las vallas. Tras ello, recibirá un disparo raso. Se reincorpora rápidamente para un segundo disparo raso.', '3 picas con base, 2 vallas')] },
+  { n: 'Desplazamiento y balón suelto', dur: 40, tags: ['Caída', 'Juego aéreo', 'Desvío'], ex: [
+    task('3-1', 'La portera inicia con salto de valla. Toca el cono y realiza una caída lateral al lado opuesto.', '2 conos, 1 valla'),
+    task('3-2', 'La portera inicia con movilidad entre las vallas. Tras ello, recibirá un balón aéreo.', '3 vallas, 1 pica con base'),
+    task('3-3', 'La portera inicia de rodillas con dos blocajes. Tras ello, reubica y deberá atacar dos balones sueltos.', '2 picas con base'),
+    task('3-4', 'La portera empieza desviando el balón entre las picas. Tras ello, devuelve el balón botando para desplazarse al lado opuesto para un tiro a media altura.', '2 picas con base, 1 balón')] },
+  { n: 'Explosividad y achique', dur: 40, tags: ['Potencia', 'Uno contra uno', 'Reacción'], ex: [
+    task('4-1', 'La portera inicia entre las dos vallas. Se apoya en un solo pie y sale explosiva a coger un balón a media altura.', '2 setas, 2 vallas'),
+    task('4-2', 'La portera inicia con trabajo de pies en el step. Tras ello, salta la valla (repite en la última) y recibirá un disparo a gol.', '3 vallas, step, 1 pica con base'),
+    task('4-3', 'La portera inicia achicando el espacio detrás de la primera pareja de picas para luego saltar la siguiente pareja y atacar un balón a ras de suelo.', '2 vallas medianas, 4 picas con base'),
+    task('4-4', 'La portera empieza con coordinación de piernas. Tras ello, se desplaza hacia el lado izquierdo y recibirá un tiro con bote previo. Repite lo mismo para el lado opuesto.', '4 picas con base, 1 pica')] }
+];
+
 // Datos ficticios. Solo viven en memoria mientras se explora el ejemplo; nunca se guardan.
 function demoData(today, add) {
   let seed = 11;

@@ -3,7 +3,7 @@
 
   python3 infantil/sync.py
 
-Lo ejecuta solo .github/workflows/infantil-rffm.yml. Hace 2 peticiones y no descarga datos de jugadores ni de árbitros.
+Lo ejecuta solo .github/workflows/infantil-rffm.yml. Hace 3 peticiones y no descarga datos de jugadores ni de árbitros.
 Si la descarga llega incompleta sale con error y deja el archivo como estaba."""
 import datetime, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path

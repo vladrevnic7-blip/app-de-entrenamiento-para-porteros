@@ -1,4 +1,4 @@
-{"cambiado":"2026-12-26T16:21:12+00:00","comprobado":"2026-12-26T16:21:12+00:00","fuente":"https://www.rffm.es/competicion/clasificaciones?temporada=22&tipojuego=1&competicion=26737828&grupo=26737837","temporada":"2026-2027","jornada":12,"zonas":[{"n":"Ascensos","c":"#41FF1A"}],"equipos":{"21430546":"C.D. ASOC RETIRO SUR 'B'","17152605":"C.D.E INNOVA MORATALAZ 'A'","334218":"C.D. CHAMARTIN VERGARA 'C'","4923151":"S.A.D. A.D.C. PARQUE SURESTE 'C'","528":"ESC. MPAL. DE FUT. AGUILAS DE MORATALAZ 'A'","1712":"C.P. SANTA MARIA DEL PILAR 'A'","238":"VALLECAS C.F. 'A'","24017671":"S.A.D. STELLA MARIS LA GAVIA - COLLEGE 'B'","2059":"CENTRO DEPORTIVO VALLECAS 'A'","744":"C.D. SANTA EUGENIA 1976 'A'","21695578":"CDE ACADEMIA FENIX - VALLECAS 'A'","847058":"E.D. MORATALAZ 'D'","8961520":"A.D. ARGANDA C.F. 'C'","334253":"S.A.D. FUNDACION RAYO VALLECANO 'E'","1557":"C.D. TAJAMAR 'A'","7620493":"MADRID C.F. FEMENINO 'A'"},
+{"cambiado":"2026-12-26T16:23:42+00:00","comprobado":"2026-12-26T16:23:42+00:00","fuente":"https://www.rffm.es/competicion/clasificaciones?temporada=22&tipojuego=1&competicion=26737828&grupo=26737837","temporada":"2026-2027","jornada":12,"zonas":[{"n":"Ascensos","c":"#41FF1A"}],"equipos":{"21430546":"C.D. ASOC RETIRO SUR 'B'","17152605":"C.D.E INNOVA MORATALAZ 'A'","334218":"C.D. CHAMARTIN VERGARA 'C'","4923151":"S.A.D. A.D.C. PARQUE SURESTE 'C'","528":"ESC. MPAL. DE FUT. AGUILAS DE MORATALAZ 'A'","1712":"C.P. SANTA MARIA DEL PILAR 'A'","238":"VALLECAS C.F. 'A'","24017671":"S.A.D. STELLA MARIS LA GAVIA - COLLEGE 'B'","2059":"CENTRO DEPORTIVO VALLECAS 'A'","744":"C.D. SANTA EUGENIA 1976 'A'","21695578":"CDE ACADEMIA FENIX - VALLECAS 'A'","847058":"E.D. MORATALAZ 'D'","8961520":"A.D. ARGANDA C.F. 'C'","334253":"S.A.D. FUNDACION RAYO VALLECANO 'E'","1557":"C.D. TAJAMAR 'A'","7620493":"MADRID C.F. FEMENINO 'A'"},
 "tabla":[
 {"e":"238","pos":1,"pts":28,"pj":12,"g":9,"x":1,"p":2,"gf":48,"gc":18,"san":0,"ra":"GGGGG","z":0},
 {"e":"2059","pos":2,"pts":28,"pj":12,"g":9,"x":1,"p":2,"gf":80,"gc":22,"san":0,"ra":"GGGGG","z":0},
@@ -109,7 +109,7 @@
 {"r":12,"h":"4923151","a":"334253","d":"2026-12-19","t":"09:00","hs":0,"as":3,"w":"Rivas - Casa Grande"},
 {"r":12,"h":"8961520","a":"21430546","d":"2026-12-19","t":"10:00","hs":1,"as":6,"w":"Arganda - Ciudad Deportiva Principe Felipe"},
 {"r":12,"h":"2059","a":"24017671","d":"2026-12-19","t":"11:00","hs":9,"as":1,"w":"Palomeras Bajas"},
-{"r":12,"h":"744","a":"7620493","d":"2026-12-19","t":"11:15","hs":null,"as":null,"w":"Santa Eugenia"},
+{"r":12,"h":"744","a":"7620493","d":"2026-12-19","t":"11:15","hs":0,"as":0,"w":"Santa Eugenia"},
 {"r":12,"h":"21695578","a":"1712","d":"2026-12-19","t":"16:10","hs":2,"as":4,"w":"Polideportivo Alberto Garcia"},
 {"r":12,"h":"238","a":"528","d":"2026-12-20","t":"13:30","hs":2,"as":0,"w":"Nuestra Señora de la Torre"},
 {"r":12,"h":"1557","a":"17152605","d":"2026-12-20","t":"13:40","hs":0,"as":5,"w":"Colegio Tajamar"},
